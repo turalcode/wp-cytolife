@@ -2,29 +2,41 @@
 // $log_data = print_r($_FILES, true);
 // file_put_contents(ABSPATH . 'cl_debug.log', $log_data . "\n", FILE_APPEND);
 
-// Experiment - Принудительное изменение статуса виртуальных/загружаемых заказов на "выполнен"
-// add_filter('woocommerce_payment_complete_order_status', function ($status, $order_id, $order) {
-//     // Проверяем, содержит ли заказ только виртуальные/загружаемые товары
-//     $only_virtual = true;
+add_filter('woocommerce_is_sold_individually', 'custom_virtual_downloadable_sold_individually', 10, 2);
 
-//     foreach ($order->get_items() as $item_id => $item) {
-//         $product = $item->get_product();
+function custom_virtual_downloadable_sold_individually($sold_individually, $product)
+{
+    if ($product && ($product->is_virtual() || $product->is_downloadable())) {
+        return true;
+    }
+    return $sold_individually;
+}
 
-//         // Если хотя бы один товар в корзине не виртуальный и не загружаемый
-//         if ($product && ! $product->is_virtual() && ! $product->is_downloadable()) {
-//             $only_virtual = false;
-//             break;
-//         }
-//     }
 
-//     // Если в заказе только цифровые товары, меняем статус на "completed"
-//     if ($only_virtual) {
-//         return CYTOLIFE_COMPLETED;
-//     }
+// Исключяем вывод виртуального/загружаемого товаров в каталоге, магазине и на страницах категорий/тегов
+add_action('woocommerce_product_query', function ($q) {
+    // И только для главного запроса на стороне фронтенда
+    if (!is_admin() && $q->is_main_query() && (is_shop() || is_product_category() || is_product_tag())) {
 
-//     // Если есть физические товары, оставляем статус по умолчанию (processing)
-//     return $status;
-// }, 10, 3);
+        $meta_query = (array) $q->get('meta_query');
+
+        // Исключаем виртуальные товары
+        $meta_query[] = array(
+            'key'     => '_virtual',
+            'value'   => 'yes',
+            'compare' => '!=',
+        );
+
+        // Исключаем загружаемые товары
+        $meta_query[] = array(
+            'key'     => '_downloadable',
+            'value'   => 'yes',
+            'compare' => '!=',
+        );
+
+        $q->set('meta_query', $meta_query);
+    }
+});
 
 // СБРОС СТИЛЕЙ WOOCOMMERCE
 add_filter('woocommerce_enqueue_styles', '__return_false', 10);
@@ -232,17 +244,47 @@ add_action('woocommerce_after_shop_loop_item_title', function () {
     if ($product->get_price()) {
         if (CYTOLIFE_IS_MEDIC) {
             // Медики видят цены + скидки на все товары
-            echo '<div class="price">' . $product->get_price() . '&nbsp;&#8381;';
+            echo '<div class="price">';
+
+            if ($is_discount && $percent = get_field('product_discount', $product->get_id())) {
+                if ($percent > 0 && $percent < 100) {
+                    $base_price = $product->get_sale_price();
+                    // Вычисляем коэффициент (например, для 20% это будет 0.80)
+                    $discount_multiplier = 1 - ($percent / 100);
+                    // $regular_price = $product->get_regular_price();
+                    $price = floatval($base_price) * $discount_multiplier;
+                    echo $price . '&nbsp;&#8381;';
+                }
+            } else {
+                echo $product->get_price() . '&nbsp;&#8381;';
+            }
+
             if ($product->get_sale_price() || $is_discount) {
                 echo '<span class="product__price-old">' . $product->get_regular_price() . '&nbsp;&#8381;</span>';
             }
+
             echo '</div>';
         } else if (!$product_ismedic && CYTOLIFE_IS_CST) {
             // Косметологи видят цены + скидки на все товары кроме товаров предназначенных для медиков
-            echo '<div class="price">' . $product->get_price() . '&nbsp;&#8381;';
+            echo '<div class="price">';
+
+            if ($is_discount && $percent = get_field('product_discount', $product->get_id())) {
+                if ($percent > 0 && $percent < 100) {
+                    $base_price = $product->get_sale_price();
+                    // Вычисляем коэффициент (например, для 20% это будет 0.80)
+                    $discount_multiplier = 1 - ($percent / 100);
+                    // $regular_price = $product->get_regular_price();
+                    $price = floatval($base_price) * $discount_multiplier;
+                    echo $price . '&nbsp;&#8381;';
+                }
+            } else {
+                echo $product->get_price() . '&nbsp;&#8381;';
+            }
+
             if ($product->get_sale_price() || $is_discount) {
                 echo '<span class="product__price-old">' . $product->get_regular_price() . '&nbsp;&#8381;</span>';
             }
+
             echo '</div>';
         } else if (($product_ismedic && $product_iscst && !CYTOLIFE_IS_CST) || ($product_ismedic && !$product_iscst)) {
             // Если товар предназначен для медиков или косметологам - остальным выводится сообщение вместо цены
@@ -250,10 +292,25 @@ add_action('woocommerce_after_shop_loop_item_title', function () {
         } else {
             // Розничный пользователь видит цену (без скидки, кроме общей) на товар который не предназначен для медиков
             // Косметолог видит скидку
-            echo '<div class="price">' . $product->get_price() . '&nbsp;&#8381;';
+            echo '<div class="price">';
+
+            if ($is_discount && $percent = get_field('product_discount', $product->get_id())) {
+                if ($percent > 0 && $percent < 100) {
+                    $base_price = $product->get_regular_price();
+                    // Вычисляем коэффициент (например, для 20% это будет 0.80)
+                    $discount_multiplier = 1 - ($percent / 100);
+                    // $regular_price = $product->get_regular_price();
+                    $price = floatval($base_price) * $discount_multiplier;
+                    echo $price . '&nbsp;&#8381;';
+                }
+            } else {
+                echo $product->get_regular_price() . '&nbsp;&#8381;';
+            }
+
             if ($is_discount || (!$is_discount && $product->get_sale_price() && CYTOLIFE_IS_CST)) {
                 echo '<span class="product__price-old">' . $product->get_regular_price() . '&nbsp;&#8381;</span>';
             }
+
             echo '</div>';
         }
     }
@@ -275,9 +332,8 @@ add_filter('woocommerce_product_get_price', function ($price, $product) {
             // Вычисляем коэффициент (например, для 20% это будет 0.80)
             $discount_multiplier = 1 - ($percent / 100);
 
-            if ((defined('CYTOLIFE_IS_MEDIC') && CYTOLIFE_IS_MEDIC) || (defined('CYTOLIFE_IS_CST') && CYTOLIFE_IS_CST)) {
+            if (CYTOLIFE_IS_MEDIC || CYTOLIFE_IS_CST) {
                 // Для медиков и косметологов: берем Sale Price, если ее нет - Regular
-                $base_price = $product->get_sale_price();
                 if (empty($base_price)) {
                     $base_price = $product->get_regular_price();
                 }

@@ -5,7 +5,6 @@
 <?php do_action('woocommerce_before_main_content'); ?>
 
 <?php
-
 $exclude_categories = '';
 
 if (is_product_category()) {
@@ -105,47 +104,33 @@ $categories = get_terms(array(
 <section class="catalog-product section">
     <div class="container">
         <div class="catalog-product__list products-js wishlist-js">
-            <div class="row">
+            <div class="row products-loadmore-js">
                 <?php
-
-                if (woocommerce_product_loop()) {
+                if (have_posts()) { // Проверяем, есть ли товары вообще
+                    // Передаем WooCommerce, что цикл начался (нужно для корректной работы хуков)
                     do_action('woocommerce_before_shop_loop');
 
-                    woocommerce_product_loop_start();
+                    while (have_posts()) {
+                        the_post();
 
-                    if (wc_get_loop_prop('total')) {
-                        while (have_posts()) {
-                            the_post();
+                        do_action('woocommerce_shop_loop');
 
-                            do_action('woocommerce_shop_loop');
-
-                            wc_get_template_part('content', 'product');
-                        }
+                        // Выводим карточку товара. ВАЖНО: убедитесь, что в файле content-product.php 
+                        // у вас лежит разметка с Bootstrap-колонкой (например, class="col-md-4")
+                        wc_get_template_part('content', 'product');
                     }
-
-                    woocommerce_product_loop_end();
-
-                    do_action('woocommerce_after_shop_loop');
                 } else {
+                    // Если товаров нет
                     do_action('woocommerce_no_products_found');
                 }
-
                 ?>
             </div>
             <!-- /row -->
 
-            <?php if (is_shop()) : ?>
-                <div class="catalog-product__more">
-                    <button class="button button--bg-light button-more-js">
-                        Загрузить еще
-                        <svg class="icon">
-                            <use href="#icon-arrow-down"></use>
-                        </svg>
-                    </button>
-                </div>
-                <!-- /catalog-product__more -->
-            <?php endif; ?>
-
+            <?php
+            // Вызываем хук после цикла. Именно сюда подключится наша кнопка из functions.php!
+            do_action('woocommerce_after_shop_loop');
+            ?>
         </div>
         <!-- /catalog-product__list -->
     </div>

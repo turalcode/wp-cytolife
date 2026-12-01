@@ -372,11 +372,11 @@
 							<img loading="lazy"
 								class="logo__dark"
 								src="<?php echo get_template_directory_uri() ?>/assets/images/logo.svg"
-								alt="Темный логотип Cytolife" />
+								alt="#" />
 							<img loading="lazy"
 								class="logo__light"
 								src="<?php echo get_template_directory_uri() ?>/assets/images/logo-light.svg"
-								alt="Светлый логотип Cytolife" />
+								alt="#" />
 						</a>
 					</div>
 

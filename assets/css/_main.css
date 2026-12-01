@@ -5,6 +5,33 @@
   border-radius: 0.5em;
 }
 
+/* Contact form 7 */
+
+.cf-quiz {
+  margin-top: 1em;
+}
+
+.cf-quiz .wpcf7-quiz-label {
+  display: none !important;
+}
+
+.cf-quiz .wpcf7-form-control.wpcf7-quiz {
+  margin-top: 0.625em;
+  padding: 1em;
+  width: 100%;
+  border: 1px solid var(--secondary);
+  border-radius: 2rem;
+}
+
+.cf-quiz-square .wpcf7-form-control.wpcf7-quiz {
+  margin-top: initial;
+  padding: 0.5em;
+  width: 100%;
+  border: initial;
+  border-bottom: 1px solid var(--secondary);
+  border-radius: initial;
+}
+
 .mt-1 {
   margin-top: 1em;
 }
@@ -1772,11 +1799,6 @@ span.required {
 }
 
 /* CATALOG */
-
-.catalog-product__list .products__item {
-  height: initial;
-  flex: 1;
-}
 
 .catalog-product__list .products__item .products__item-acces {
   display: flex;

@@ -19,6 +19,7 @@ require_once get_template_directory() . '/incs/roles.php';
 require_once get_template_directory() . '/incs/share.php';
 require_once get_template_directory() . '/incs/ajax-search.php';
 require_once get_template_directory() . '/incs/acf.php';
+require_once get_template_directory() . '/incs/load-more.php';
 
 // Возможность сброса у пользователя статуса "Ожидает подтверждение" из админ панели (когда пользователь загрузил не мед. документы).
 // 1. Добавляем ссылку в список действий строки

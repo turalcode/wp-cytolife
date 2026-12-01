@@ -800,94 +800,41 @@ document.addEventListener("DOMContentLoaded", () => {
 
   if (document.querySelector(".tabs-filter-js")) {
     const tabsFilter = document.querySelector(".tabs-filter-js");
-    const allProducts = document.querySelectorAll(".products-js .all");
-    const buttonMore = document.querySelector(".button-more-js");
     const buttonsFilter = document.querySelectorAll(".button-filter-js");
-    const step = 3;
-    const limitInitial = 3;
-    let limit = 3;
-
-    if (allProducts.length < limit) limit = allProducts.length;
-    if (buttonMore && allProducts.length <= limit) {
-      buttonMore.classList.add("d-none");
-    }
-
-    removingOrAddingClasses(allProducts, limit, "d-none");
+    const buttonMore = document.getElementById("woo-load-more");
 
     tabsFilter.addEventListener("click", function (e) {
       if (e.target.classList.contains("button-filter-js")) {
         if (e.target.classList.contains("active")) return;
 
-        removingOrAddingClasses(buttonsFilter, buttonsFilter.length, "active");
+        buttonsFilter.forEach(function (tab) {
+          tab.classList.remove("active");
+        });
 
         e.target.classList.add("active");
 
-        removingOrAddingClasses(
-          allProducts,
-          allProducts.length,
-          "d-none",
-          false,
+        const allProducts = document.querySelectorAll(
+          ".products-loadmore-js .all",
         );
 
-        const filterProducts = document.querySelectorAll(
-          `.products-js .${e.target.dataset.filter}`,
-        );
-
-        limit = limitInitial;
-
-        if (filterProducts.length < limit) limit = filterProducts.length;
-
-        if (buttonMore) {
-          if (filterProducts.length <= limit) {
-            buttonMore.classList.add("d-none");
+        allProducts.forEach(function (product) {
+          if (product.classList.contains(e.target.dataset.filter)) {
+            product.classList.remove("d-none");
           } else {
-            buttonMore.classList.remove("d-none");
+            product.classList.add("d-none");
           }
-        }
+        });
 
-        removingOrAddingClasses(filterProducts, limit, "d-none");
-
-        if (buttonMore) {
-          buttonMore.dataset.filter = e.target.dataset.filter;
+        if (
+          document.querySelectorAll(".products-loadmore-js .d-none").length <
+          allProducts.length
+        ) {
+          buttonMore.classList.remove("d-none");
+        } else {
+          buttonMore.classList.add("d-none");
         }
       }
     });
-
-    if (buttonMore) {
-      buttonMore.addEventListener("click", function () {
-        if (this.dataset.filter) {
-          const filterProducts = document.querySelectorAll(
-            `.products-js .${this.dataset.filter}`,
-          );
-          limit += step;
-
-          if (filterProducts.length < limit) limit = filterProducts.length;
-          if (filterProducts.length <= limit)
-            buttonMore.classList.add("d-none");
-
-          removingOrAddingClasses(filterProducts, limit, "d-none");
-        } else {
-          limit += step;
-
-          if (allProducts.length < limit) limit = allProducts.length;
-          if (allProducts.length <= limit) buttonMore.classList.add("d-none");
-
-          removingOrAddingClasses(allProducts, limit, "d-none");
-        }
-      });
-    }
-
-    function removingOrAddingClasses(arr, limit, cls, isRemove = true) {
-      if (isRemove) {
-        for (let i = 0; i < limit; i++) {
-          arr[i].classList.remove(cls);
-        }
-      } else {
-        for (let i = 0; i < limit; i++) {
-          arr[i].classList.add(cls);
-        }
-      }
-    }
   }
 
   // SHARE LINK

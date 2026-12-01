@@ -1,8 +1,22 @@
 <?php
 
-if (! defined('ABSPATH')) {
-	exit;
-}
+/**
+ * Checkout Form
+ *
+ * This template can be overridden by copying it to yourtheme/woocommerce/checkout/form-checkout.php.
+ *
+ * HOWEVER, on occasion WooCommerce will need to update template files and you
+ * (the theme developer) will need to copy the new files to your theme to
+ * maintain compatibility. We try to do this as little as possible, but it does
+ * happen. When this occurs the version of the template file will be bumped and
+ * the readme will list any important changes.
+ *
+ * @see https://woocommerce.com/document/template-structure/
+ * @package WooCommerce\Templates
+ * @version 9.4.0
+ */
+
+defined('ABSPATH') || exit;
 
 do_action('woocommerce_before_checkout_form', $checkout);
 
@@ -19,14 +33,14 @@ if (! $checkout->is_registration_enabled() && $checkout->is_registration_require
 			<?php if ($checkout->get_checkout_fields()) : ?>
 				<?php do_action('woocommerce_checkout_before_customer_details'); ?>
 
-				<div id="customer_details">
+				<div id="customer_details" class="">
 					<?php do_action('woocommerce_checkout_billing'); ?>
 					<?php do_action('woocommerce_checkout_shipping'); ?>
 					<?php do_action('woocommerce_checkout_after_customer_details'); ?>
 				</div>
 			<?php endif; ?>
 		</div>
-		<!-- /col-lg-8 -->
+		<!-- /col-8 -->
 
 		<div class="col-lg-4">
 			<?php do_action('woocommerce_checkout_before_order_review_heading'); ?>
@@ -40,8 +54,14 @@ if (! $checkout->is_registration_enabled() && $checkout->is_registration_require
 			</div>
 
 			<?php do_action('woocommerce_checkout_after_order_review'); ?>
+
+			<div class="delivery-notice">
+			    <div><strong>Заказы, поступившие после 15:00, обрабатываются на следующий день.</strong></div>
+			    <br>
+                <div><strong>Заказы, пришедшие в выходной, отправляются в первый рабочий день после выходных.</strong></div>
+            </div>
 		</div>
-		<!-- /col-lg-4 -->
+		<!-- /col-4 -->
 	</div>
 	<!-- /row -->
 

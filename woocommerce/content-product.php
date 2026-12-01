@@ -30,10 +30,7 @@ $categories = get_terms(array(
 	'include' => $category_ids
 ));
 
-$classes = 'products__item ajax-loader-parent-js col-lg-4 col-md-6 all ' . implode(" ", array_column($categories, 'slug'));
-$classes .= is_shop() ? ' d-none' : '';
-
-$classes .= get_field('product_isnew') ? (' ' . CYTOLIFE_SLUG_NEW_PRODUCTS) : '';
+$classes = get_field('product_isnew') ? (' ' . CYTOLIFE_SLUG_NEW_PRODUCTS) : '';
 $classes .= get_field('product_ispopular') ? (' ' . CYTOLIFE_SLUG_POPULAR_PRODUCTS) : '';
 
 $product_classes = is_product_category() || is_shop() || is_page('wishlist') ? $classes : 'swiper-slide';
@@ -41,11 +38,8 @@ $product_classes = is_wc_endpoint_url('view-order') ? 'single-order-product' : $
 $product_classes .= get_field('product_isdiscount') ? ' discount' : '';
 ?>
 
-<div <?php wc_product_class($product_classes, $product); ?>>
-	<?php if (!(is_product_category() || is_shop() || is_page('wishlist'))) : ?>
-		<div class="products__item ajax-loader-parent-js">
-		<?php endif; ?>
-
+<div <?php wc_product_class($product_classes . ' col-lg-4 col-md-6 all ' . implode(" ", array_column($categories, 'slug')), $product); ?>>
+	<div class="products__item ajax-loader-parent-js">
 		<div class="products__item-header">
 			<?php do_action('woocommerce_before_shop_loop_item'); ?>
 
@@ -131,10 +125,7 @@ $product_classes .= get_field('product_isdiscount') ? ' discount' : '';
 		<div class="ajax-loader">
 			<img loading="lazy" src="<?php echo get_template_directory_uri(); ?>/assets/images/spinner.svg" alt="Анимация загрузки">
 		</div>
-
-		<?php if (!(is_product_category() || is_shop() || is_page('wishlist'))) : ?>
-		</div>
-		<!-- ./products__item -->
-	<?php endif; ?>
+	</div>
+	<!-- /products__item ajax-loader-parent-js -->
 </div>
 <!-- ./$product_classes -->

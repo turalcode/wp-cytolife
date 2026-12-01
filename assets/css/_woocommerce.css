@@ -1,3 +1,9 @@
+.checkout-custom .delivery-notice {
+    margin-top: 2em;
+    padding: 0.5em;
+    border: 1px solid var(--accent);
+}
+
 .checkout-custom .blockUI.blockOverlay {
   opacity: 0.9 !important;
   background-color: #fff !important;
@@ -112,7 +118,7 @@ ul.woocommerce-shipping-methods label {
 }
 
 .woocommerce-notices-wrapper span {
-  display: initial;
+    display: initial;
 }
 
 .woocommerce-notices-wrapper a {
@@ -292,9 +298,28 @@ ul.woocommerce-shipping-methods label {
 }
 
 /* .checkout-custom .form-row:has(select), */
+.checkout-custom .select2-container--default .select2-selection--single,
 .checkout-custom .form-row:has(textarea),
-.checkout-custom .form-row:has(button) {
+.checkout-custom .form-row:has(button),
+.checkout-custom .form-row:has(input.input-hidden) {
   border: initial;
+}
+
+.checkout-custom .select2-container--default .select2-selection--single .select2-selection__arrow b {
+    border-color: var(--accent) transparent transparent transparent;
+}
+
+.select2-dropdown {
+    border: 1px solid var(--accent) !important;
+    border-radius: initial !important;
+}
+
+.select2-search--dropdown {
+    padding: 0.5em !important;
+}
+
+.select2-container--default .select2-search--dropdown .select2-search__field {
+    border: 1px solid var(--accent) !important;
 }
 
 /* Населенный пункт */
@@ -303,6 +328,7 @@ ul.woocommerce-shipping-methods label {
 }
 
 /* Адрес */
+
 .checkout-custom .form-row#billing_address_1_field {
   order: 20;
 }
@@ -318,6 +344,10 @@ ul.woocommerce-shipping-methods label {
 .checkout-custom .form-row input,
 .checkout-custom .form-row textarea {
   width: 100%;
+}
+
+.checkout-custom .form-row textarea {
+  padding: 0.5em;
 }
 
 .checkout-custom .woocommerce-additional-fields {
@@ -368,6 +398,10 @@ ul.woocommerce-shipping-methods label {
   margin-top: 2em;
 }
 
+.checkout-custom .button {
+  border: none;
+}
+
 .checkout-custom .ajax-loader {
   background-color: rgba(255, 255, 255, 0.9);
 }
@@ -377,6 +411,38 @@ ul.woocommerce-shipping-methods label {
 }
 
 /* СДЭК */
+
+.woodev-pickup-trigger.woodev-pickup-trigger.button {
+    margin-top: 1em !important;
+}
+
+.no-touch .woodev-pickup-trigger.woodev-pickup-trigger.button:hover,
+.woodev-pickup-trigger.woodev-pickup-trigger.button:active {
+    background-color: var(--accent) !important;
+}
+
+.woodev-shipping-method-additional-info {
+    width: 100% !important;
+    border-color: var(--accent) !important;
+    border-radius: initial !important;
+}
+
+.select2-container--default .select2-results__option--highlighted[aria-selected], .select2-container--default .select2-results__option--highlighted[data-selected] {
+    background-color: #fff !important;
+}
+
+.select2-container--default .select2-results__option[aria-selected=true], .select2-container--default .select2-results__option[data-selected=true] {
+    background-color: #fff !important;
+    color: var(--accent) !important;
+}
+
+.select2-results__option:focus-visible {
+    outline: none !important;
+}
+
+.woodev-shipping-method-additional-info>:first-child {
+    margin-bottom: 0.5em !important;
+}
 
 .wc-edostavka-method-additional-info {
   margin: 0 !important;
@@ -396,10 +462,6 @@ ul.woocommerce-shipping-methods label {
 
 .checkout-custom .selection {
   width: 100%;
-}
-
-.select2-container--open .select2-dropdown--below {
-  border: 1px solid #aaa;
 }
 
 .woocommerce-input-wrapper select {
