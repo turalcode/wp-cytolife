@@ -2,44 +2,59 @@
 // $log_data = print_r($_FILES, true);
 // file_put_contents(ABSPATH . 'cl_debug.log', $log_data . "\n", FILE_APPEND);
 
-add_filter('woocommerce_is_sold_individually', 'custom_virtual_downloadable_sold_individually', 10, 2);
+// СБРОС СТИЛЕЙ WOOCOMMERCE
+add_filter('woocommerce_enqueue_styles', '__return_false', 10);
 
-function custom_virtual_downloadable_sold_individually($sold_individually, $product)
-{
-    if ($product && ($product->is_virtual() || $product->is_downloadable())) {
-        return true;
-    }
-    return $sold_individually;
-}
+// Этот код переводит виртуальные и загружаемые товары в режим продажи поштучно (1 шт. за заказ) и скрывает счетчик количества на странице товара.
+add_filter(
+    'woocommerce_is_sold_individually',
+    function ($sold_individually, $product) {
+        if ($product && ($product->is_virtual() || $product->is_downloadable())) {
+            return true;
+        }
+        return $sold_individually;
+    },
+    10,
+    2
+);
 
-
-// Исключяем вывод виртуального/загружаемого товаров в каталоге, магазине и на страницах категорий/тегов
+// Исключаем вывод виртуальных/загружаемых товаров в магазине, категориях, тегах и поиске
 add_action('woocommerce_product_query', function ($q) {
-    // И только для главного запроса на стороне фронтенда
-    if (!is_admin() && $q->is_main_query() && (is_shop() || is_product_category() || is_product_tag())) {
+    if (!is_admin() && $q->is_main_query() && (is_shop() || is_product_category() || is_product_tag() || is_search())) {
 
         $meta_query = (array) $q->get('meta_query');
 
         // Исключаем виртуальные товары
         $meta_query[] = array(
-            'key'     => '_virtual',
-            'value'   => 'yes',
-            'compare' => '!=',
+            'relation' => 'OR',
+            array(
+                'key'     => '_virtual',
+                'value'   => 'yes',
+                'compare' => '!=',
+            ),
+            array(
+                'key'     => '_virtual',
+                'compare' => 'NOT EXISTS',
+            ),
         );
 
         // Исключаем загружаемые товары
         $meta_query[] = array(
-            'key'     => '_downloadable',
-            'value'   => 'yes',
-            'compare' => '!=',
+            'relation' => 'OR',
+            array(
+                'key'     => '_downloadable',
+                'value'   => 'yes',
+                'compare' => '!=',
+            ),
+            array(
+                'key'     => '_downloadable',
+                'compare' => 'NOT EXISTS',
+            ),
         );
 
         $q->set('meta_query', $meta_query);
     }
 });
-
-// СБРОС СТИЛЕЙ WOOCOMMERCE
-add_filter('woocommerce_enqueue_styles', '__return_false', 10);
 
 // При успешном добавлении в корзину виртуального или загружаемого товара автоматически делаем редирект на страницу корзины
 add_filter('woocommerce_add_to_cart_redirect', function ($url) {

@@ -21,9 +21,19 @@
 
 defined('ABSPATH') || exit;
 
-/* translators: %s: Quantity. */
-$label = ! empty($args['product_name']) ? sprintf(esc_html__('%s quantity', 'woocommerce'), wp_strip_all_tags($args['product_name'])) : esc_html__('Quantity', 'woocommerce');
+global $product;
 ?>
+
+<?php if (is_a($product, 'WC_Product') && ($product->is_virtual() || $product->is_downloadable())) : ?>
+	<input type="hidden" id="<?php echo esc_attr($input_id); ?>" class="qty" name="<?php echo esc_attr($input_name); ?>" value="1" />
+
+	<?php return; ?>
+<?php endif;
+
+/* translators: %s: Quantity. */
+$label = !empty($args['product_name']) ? sprintf(esc_html__('%s quantity', 'woocommerce'), wp_strip_all_tags($args['product_name'])) : esc_html__('Quantity', 'woocommerce');
+?>
+
 
 <div class="quantity">
 	<?php
@@ -34,6 +44,9 @@ $label = ! empty($args['product_name']) ? sprintf(esc_html__('%s quantity', 'woo
 	 */
 	do_action('woocommerce_before_quantity_input_field');
 	?>
+
+	<!-- Обязательная проверка, что $product действительно является объектом товара WooCommerce -->
+
 	<button class="cart-decrement-js button-reset" aria-label="Уменьшить количество">
 		<svg class="icon">
 			<use href="#icon-minus"></use>
@@ -79,4 +92,6 @@ $label = ! empty($args['product_name']) ? sprintf(esc_html__('%s quantity', 'woo
 	do_action('woocommerce_after_quantity_input_field');
 	?>
 </div>
+<!-- /quantity -->
+
 <?php

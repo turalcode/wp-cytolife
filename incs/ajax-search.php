@@ -6,14 +6,41 @@ function cytolife_ajax_search()
 {
     $query = isset($_GET['query']) ? sanitize_text_field($_GET['query']) : '';
 
-    if (strlen($query) < 2) {
+    if (mb_strlen($query) < 2) {
         wp_send_json_error(['message' => 'Запрос слишком короткий']);
     }
 
     $args = [
         's' => $query,
         'post_type' => ['product'],
-        'post_status' => 'publish'
+        'post_status' => 'publish',
+        'meta_query'  => [
+            'relation' => 'AND',
+            [
+                'relation' => 'OR',
+                [
+                    'key'     => '_virtual',
+                    'value'   => 'yes',
+                    'compare' => '!=',
+                ],
+                [
+                    'key'     => '_virtual',
+                    'compare' => 'NOT EXISTS',
+                ],
+            ],
+            [
+                'relation' => 'OR',
+                [
+                    'key'     => '_downloadable',
+                    'value'   => 'yes',
+                    'compare' => '!=',
+                ],
+                [
+                    'key'     => '_downloadable',
+                    'compare' => 'NOT EXISTS',
+                ],
+            ],
+        ],
     ];
 
     $search_query = new WP_Query($args);

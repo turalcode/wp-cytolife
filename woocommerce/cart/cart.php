@@ -96,6 +96,10 @@
 											false
 										);
 
+										if ($_product->is_virtual() || $_product->is_downloadable()) {
+											$product_quantity = '1';
+										}
+
 										echo apply_filters('woocommerce_cart_item_quantity', $product_quantity, $cart_item_key, $cart_item);
 										?>
 									</div>
