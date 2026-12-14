@@ -5,7 +5,13 @@
   border-radius: 0.5em;
 }
 
-/* Contact form 7 */
+/* PAGE EDUCATION */
+
+.p-education .downloads-item-img {
+  height: 300px;
+}
+
+/* CF7 */
 
 .cf-quiz {
   margin-top: 1em;
@@ -34,6 +40,10 @@
 
 .mt-1 {
   margin-top: 1em;
+}
+
+.mt-2 {
+  margin-top: 2em;
 }
 
 .w-100 {
@@ -5082,6 +5092,10 @@ main.main--account,
   border-radius: 5px;
   background-color: var(--accent);
   transition: background-color var(--delay) var(--function);
+}
+
+.downloads-item-btn--line-height {
+  line-height: var(--line-height);
 }
 
 .no-touch .downloads-item-btn:hover,

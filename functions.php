@@ -266,7 +266,7 @@ function cytolife_get_wishlist()
 	return $wishlist;
 }
 
-function cytolife_dump($data)
+function cl_dump($data)
 {
 	echo "<pre>" . print_r($data, 1) . "</pre>";
 }

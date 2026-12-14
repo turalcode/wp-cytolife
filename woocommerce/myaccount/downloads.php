@@ -18,33 +18,28 @@ do_action('woocommerce_before_account_downloads', $has_downloads);
 	<section class="downloads dl-js">
 		<div class="downloads-list dl-products-js">
 			<?php
-			// Если у пользователя нет скачиваемых товаров - делаем запрос на получение всех скачиваемых товаров
-			$args = array(
-				'limit'      => -1,
-				'status'     => 'publish',
-				'meta_key'   => '_downloadable',
-				'meta_value' => 'yes',
-				'return'     => 'ids',
-			);
-
-			$downloads_ids = wc_get_products($args);
+			// Получаем сразу готовые объекты WC_Product
+			$downloadable_products = wc_get_products(array(
+				'limit'        => -1,
+				'status'       => 'publish',
+				'downloadable' => true,
+			));
 			?>
 
-			<?php foreach ($downloads_ids as $dl_id) : ?>
-				<?php $product = wc_get_product($dl_id); ?>
-
-				<?php if (!$product) continue; ?>
-
-				<?php get_template_part('parts/downloads', 'item', array(
-					'cls' => 'd-none',
-					'image' => $product->get_image('woocommerce_thumbnail'),
-					'icon' => '<svg class="icon"><use href="#icon-lock"></use></svg>',
-					'title' => $product->get_title(),
-					'descr' => $product->get_description(),
-					'url' => '',
-					'cart_url' => $product->add_to_cart_url()
-				)); ?>
-			<?php endforeach; ?>
+			<?php if (!empty($downloadable_products)) : ?>
+				<?php foreach ($downloadable_products as $product) : ?>
+					<?php get_template_part('parts/downloads', 'item', array(
+						'cls'      => 'd-none',
+						'image'    => $product->get_image('woocommerce_thumbnail'),
+						'icon'     => '<svg class="icon"><use href="#icon-lock"></use></svg>',
+						'title'    => $product->get_name(),
+						'descr'    => $product->get_description(),
+						'url'      => '',
+						'cart_url' => $product->add_to_cart_url(),
+						'is_bought' => false
+					)); ?>
+				<?php endforeach; ?>
+			<?php endif; ?>
 		</div>
 
 		<button class="button button-reset downloads-btn dl-button-more-js d-none">Другие видео

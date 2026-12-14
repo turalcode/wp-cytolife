@@ -5,6 +5,37 @@
 // СБРОС СТИЛЕЙ WOOCOMMERCE
 add_filter('woocommerce_enqueue_styles', '__return_false', 10);
 
+// Получить ID товаров, которые купил клиент
+function get_bought_ids()
+{
+    $bought_ids = array();
+
+    if (is_user_logged_in()) {
+        $user_id = get_current_user_id();
+
+        // Получаем все оплаченные/выполненные заказы пользователя
+        $customer_orders = wc_get_orders(array(
+            'customer_id' => $user_id,
+            'status' => array('wc-completed', 'wc-processing'),
+            'limit' => -1,
+        ));
+
+        foreach ($customer_orders as $order) {
+            foreach ($order->get_items() as $item) {
+                $bought_ids[] = $item->get_product_id();
+            }
+        }
+
+        // ID загружаемых товаров, которые клиент купил
+        $bought_ids = array_unique($bought_ids);
+    }
+
+    return $bought_ids;
+}
+
+// После успешной оплаты заказам с виртуальными и загружаемыми товарами будет установлен статус «Обработка» вместо «Выполнен»
+add_filter('woocommerce_order_item_needs_processing', '__return_true');
+
 // Этот код переводит виртуальные и загружаемые товары в режим продажи поштучно (1 шт. за заказ) и скрывает счетчик количества на странице товара.
 add_filter(
     'woocommerce_is_sold_individually',

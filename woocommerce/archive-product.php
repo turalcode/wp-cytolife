@@ -153,7 +153,7 @@ $categories = get_terms(array(
                 </div>
                 <div class="col-md-6">
                     <div class="catalog-info__img">
-                        <img loading="lazy" src="<?php echo get_template_directory_uri() ?>/assets/images/catalog-img.jpg" alt="#" />
+                        <img loading="lazy" src="<?php echo get_template_directory_uri() ?>/assets/images/catalog-img.jpg" alt="Наука, которая работает на результат" />
                     </div>
                 </div>
             </div>
@@ -221,8 +221,8 @@ $categories = get_terms(array(
 
                 <div class="col-lg-6">
                     <div class="category-adv__img">
-                        <img loading="lazy" class="category-adv__img-desktop" src="<?php echo get_template_directory_uri() ?>/assets/images/category-adv.jpg" alt="#">
-                        <img loading="lazy" class="category-adv__img-mob" src="<?php echo get_template_directory_uri() ?>/assets/images/category-adv-mob.jpg" alt="#">
+                        <img loading="lazy" class="category-adv__img-desktop" src="<?php echo get_template_directory_uri() ?>/assets/images/category-adv.jpg" alt="Ключевые преимущества">
+                        <img loading="lazy" class="category-adv__img-mob" src="<?php echo get_template_directory_uri() ?>/assets/images/category-adv-mob.jpg" alt="Ключевые преимущества">
                     </div>
                 </div>
             </div>
