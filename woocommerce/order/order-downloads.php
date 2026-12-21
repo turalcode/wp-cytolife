@@ -35,7 +35,7 @@ if (!empty($downloads) && is_array($downloads)) {
 				'descr'    => $product->get_description(),
 				'url'      => $download['file']['file'] ?? '',
 				'cart_url' => $product->add_to_cart_url(),
-				'is_bought' => in_array($product->get_id(), $bought_ids)
+				'is_bought' => true
 			)); ?>
 		<?php endforeach; ?>
 	</div>
@@ -50,7 +50,7 @@ if (!empty($downloads) && is_array($downloads)) {
 			'return'       => 'objects',
 			'exclude'      => $bought_ids,
 		));
-
+		// cl_dump($downloads);
 	?>
 		<?php if (!empty($downloads_other)) : ?>
 			<h2 class="downloads-title">Новые видео</h2>
@@ -58,7 +58,7 @@ if (!empty($downloads) && is_array($downloads)) {
 			<div class="downloads-list dl-products-js">
 				<?php foreach ($downloads_other as $product) : ?>
 					<?php get_template_part('parts/downloads', 'item', array(
-						'cls'      => '',
+						'cls'      => 'd-none',
 						'image'    => $product->get_image('woocommerce_thumbnail'),
 						'icon'     => '<svg class="icon"><use href="#icon-lock"></use></svg>',
 						'title'    => $product->get_name(),

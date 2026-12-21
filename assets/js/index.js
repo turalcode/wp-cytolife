@@ -299,21 +299,20 @@ document.addEventListener("DOMContentLoaded", () => {
 
   // MODAL NOTIFICATION
   // Всплывающее уведомление (показываем только 1 раз)
-  if (document.getElementById("modal-banner")) {
-    const id = document.getElementById("modal-banner").dataset.ntfId;
+  const modalBanner = document.getElementById("modal-banner");
 
-    // Если id совпадает, значит не показываем
-    if (id === localStorage.getItem("cl_ntf_shown")) {
-      return;
+  if (modalBanner) {
+    const id = modalBanner.dataset.ntfId;
+
+    // Показываем баннер только если id НЕ совпадает
+    if (id !== localStorage.getItem("cl_ntf_shown")) {
+      setTimeout(() => {
+        modalBanner.classList.add("visible");
+      }, 700);
     }
-
-    setTimeout(() => {
-      document.getElementById("modal-banner").classList.add("visible");
-    }, 300);
   }
 
   // MODAL CLOSE
-
   const scrollWidthInitial =
     window.innerWidth - document.documentElement.clientWidth;
 
@@ -804,6 +803,8 @@ document.addEventListener("DOMContentLoaded", () => {
 
       // Видеоплеер для просмотра обучаемого материала
       if (e.target.classList.contains("dl-play-js")) {
+        console.log(1);
+
         if (e.target.dataset.url) {
           document
             .querySelector(".video-pleer-js")

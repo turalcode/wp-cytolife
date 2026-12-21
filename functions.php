@@ -1,14 +1,39 @@
 <?php
 
-add_action('wp_enqueue_scripts', function () {
-	wp_enqueue_style('cytolife-swiper', 'https://cdn.jsdelivr.net/npm/swiper@12/swiper-bundle.min.css');
-	wp_enqueue_style('cytolife-index', get_template_directory_uri() . '/assets/css/index.css', array(), '1.1.2');
+add_action('admin_enqueue_scripts', function () {
+	wp_enqueue_style(
+		'theme-admin',
+		get_stylesheet_directory_uri() . '/assets/css/admin.css',
+		array(),
+		null
+	);
+});
 
-	// wp_enqueue_script('jquery');
-	wp_enqueue_script('cytolife-swiper', 'https://cdn.jsdelivr.net/npm/swiper@12/swiper-bundle.min.js', array(), false, true);
-	wp_enqueue_script('cytolife-jquery-cookie', get_template_directory_uri() . '/assets/js/jquery.cookie.js', array(), false, true);
-	wp_enqueue_script('cytolife-jquery-validate', get_template_directory_uri() . '/assets/js/jquery.validate.js', array(), false, true);
-	wp_enqueue_script('cytolife-index', get_template_directory_uri() . '/assets/js/index.js', array(), '1.0.1', true);
+add_action('wp_enqueue_scripts', function () {
+	$theme_uri = get_template_directory_uri();
+	$theme_dir = get_template_directory();
+
+	// Стили
+	wp_enqueue_style('cytolife-swiper', 'https://cdn.jsdelivr.net/npm/swiper@12/swiper-bundle.min.css', array(), null);
+	wp_enqueue_style(
+		'cytolife-index',
+		$theme_uri . '/assets/css/index.css',
+		array('cytolife-swiper'),
+		filemtime($theme_dir . '/assets/css/index.css')
+	);
+
+	// Скрипты (jQuery подключится автоматически благодаря зависимостям)
+	wp_enqueue_script('cytolife-swiper', 'https://cdn.jsdelivr.net/npm/swiper@12/swiper-bundle.min.js', array(), null, true);
+	wp_enqueue_script('cytolife-jquery-cookie', $theme_uri . '/assets/js/jquery.cookie.js', array('jquery'), null, true);
+	wp_enqueue_script('cytolife-jquery-validate', $theme_uri . '/assets/js/jquery.validate.js', array('jquery'), null, true);
+
+	wp_enqueue_script(
+		'cytolife-index',
+		$theme_uri . '/assets/js/index.js',
+		array('jquery', 'cytolife-swiper', 'cytolife-jquery-cookie', 'cytolife-jquery-validate'),
+		filemtime($theme_dir . '/assets/js/index.js'),
+		true
+	);
 });
 
 require_once get_template_directory() . '/incs/constants.php';

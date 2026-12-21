@@ -11,7 +11,7 @@ function cytolife_redirect_order_received_to_account()
 {
     // Проверяем, что открыта страница подтверждения заказа и нет оплаты существующего заказа
     if (is_wc_endpoint_url('order-received') && empty($_GET['pay_for_order'])) {
-        wp_safe_redirect(wc_get_account_endpoint_url('orders'));
+        wp_safe_redirect(wc_get_page_permalink('myaccount'));
         exit;
     }
 }

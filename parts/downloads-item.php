@@ -25,7 +25,7 @@
             <?php else : ?>
                 <div class="downloads-item-btn downloads-item-btn--line-height">
                     К покупке доступно только медицинским
-                    специалистам. Пройдите авторизацию.
+                    специалистам
                 </div>
             <?php endif; ?>
         </div>
