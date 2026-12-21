@@ -18,7 +18,11 @@ define('CYTOLIFE_IS_CST', $isCst);
 
 // Minimum order amount
 
-define('CYTOLIFE_MIN_ORDER_AMOUNT', 3000);
+if (is_admin()) {
+    define('CYTOLIFE_MIN_ORDER_AMOUNT', 5);
+} else {
+    define('CYTOLIFE_MIN_ORDER_AMOUNT', 3000);
+}
 
 // Категории товара
 
@@ -50,6 +54,7 @@ define('CYTOLIFE_PENDING', 'pending');
 define('CYTOLIFE_REFUNDED', 'refunded');
 define('CYTOLIFE_FAILED', 'failed');
 define('CYTOLIFE_CHECKOUT_DRAFT', 'checkout-draft');
+define('CYTOLIFE_IN_PROGRESS', 'in-progress');
 
 // Upload
 

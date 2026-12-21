@@ -5,6 +5,38 @@
   border-radius: 0.5em;
 }
 
+/* Modal banner */
+
+.modal-banner-content {
+  margin: 0 auto;
+  max-width: 900px;
+  padding: 2em 5em;
+  position: relative;
+  text-align: center;
+  background-color: var(--light-grey);
+  border-radius: var(--radius);
+}
+
+.modal-banner-close {
+  position: absolute;
+  top: 25px;
+  right: 25px;
+  line-height: 0;
+}
+
+.modal-banner-close .icon {
+  pointer-events: none;
+}
+
+.modal-banner-title {
+  margin-bottom: 0.5em;
+  font-size: 3rem;
+}
+.modal-banner-action {
+  margin: 2em auto 0 auto;
+  max-width: 350px;
+}
+
 /* PAGE EDUCATION */
 
 .p-education .downloads-item-img {
@@ -5073,6 +5105,7 @@ main.main--account,
   height: 185px;
   position: relative;
   border-radius: 10px;
+  box-shadow: 0px 0px 30px 0px rgba(34, 60, 80, 0.3);
   overflow: hidden;
 }
 

@@ -5,6 +5,45 @@
 // СБРОС СТИЛЕЙ WOOCOMMERCE
 add_filter('woocommerce_enqueue_styles', '__return_false', 10);
 
+// Перенаправить покупателя в раздел заказы сразу после оформления заказа
+add_action('template_redirect', 'cytolife_redirect_order_received_to_account');
+function cytolife_redirect_order_received_to_account()
+{
+    // Проверяем, что открыта страница подтверждения заказа и нет оплаты существующего заказа
+    if (is_wc_endpoint_url('order-received') && empty($_GET['pay_for_order'])) {
+        wp_safe_redirect(wc_get_account_endpoint_url('orders'));
+        exit;
+    }
+}
+
+// Исключаем вывод виртуальных и загружаемых товаров при просмотре заказа в ЛК (они показаны в разделе "Обучение")
+add_filter('woocommerce_order_get_items', function ($items, $order, $types) {
+    // Срабатываем только на фронтенде, строго на странице просмотра заказа в ЛК
+    if (is_admin() || ! is_wc_endpoint_url('view-order')) {
+        return $items;
+    }
+
+    // Работаем только с товарными позициями (не трогаем доставку, налоги и купоны)
+    if (! in_array('line_item', (array) $types, true)) {
+        return $items;
+    }
+
+    foreach ($items as $item_id => $item) {
+        if (! is_a($item, 'WC_Order_Item_Product')) {
+            continue;
+        }
+
+        $product = $item->get_product();
+
+        // Если товар виртуальный ИЛИ загружаемый — убираем его из вывода
+        if ($product && ($product->is_virtual() || $product->is_downloadable())) {
+            unset($items[$item_id]);
+        }
+    }
+
+    return $items;
+}, 10, 3);
+
 // Получить ID товаров, которые купил клиент
 function get_bought_ids()
 {
@@ -16,7 +55,7 @@ function get_bought_ids()
         // Получаем все оплаченные/выполненные заказы пользователя
         $customer_orders = wc_get_orders(array(
             'customer_id' => $user_id,
-            'status' => array('wc-completed', 'wc-processing'),
+            'status' => array('wc-completed', 'wc-processing', 'wc-in-progress'),
             'limit' => -1,
         ));
 

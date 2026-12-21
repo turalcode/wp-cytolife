@@ -4,9 +4,7 @@ if (
   "ontouchstart" in window ||
   (window.DocumentTouch && document instanceof DocumentTouch)
 ) {
-  console.log("this is a touch device");
 } else {
-  console.log("this is not a touch device");
   document.body.classList.add("no-touch");
 }
 
@@ -233,7 +231,6 @@ document.addEventListener("DOMContentLoaded", () => {
 
   document.querySelectorAll(".user-menu-js").forEach(function (menu) {
     menu.addEventListener("click", function (e) {
-      // e.preventDefault();
       this.classList.toggle("visible");
       document.getElementById("nav-mob").classList.remove("visible");
       document.querySelector(".ajax-s").classList.remove("active");
@@ -300,6 +297,21 @@ document.addEventListener("DOMContentLoaded", () => {
       });
   }
 
+  // MODAL NOTIFICATION
+  // Всплывающее уведомление (показываем только 1 раз)
+  if (document.getElementById("modal-banner")) {
+    const id = document.getElementById("modal-banner").dataset.ntfId;
+
+    // Если id совпадает, значит не показываем
+    if (id === localStorage.getItem("cl_ntf_shown")) {
+      return;
+    }
+
+    setTimeout(() => {
+      document.getElementById("modal-banner").classList.add("visible");
+    }, 300);
+  }
+
   // MODAL CLOSE
 
   const scrollWidthInitial =
@@ -312,6 +324,13 @@ document.addEventListener("DOMContentLoaded", () => {
         e.target.classList.contains("modal-bg-js")
       ) {
         this.classList.remove("visible");
+
+        // Всплывающее уведомление (показываем только 1 раз)
+        if (document.getElementById("modal-banner")) {
+          const id = document.getElementById("modal-banner").dataset.ntfId;
+          // При закрытии записываем новый id, чтобы не показывать это уведомление снова
+          localStorage.setItem("cl_ntf_shown", id);
+        }
 
         // Если на странице есть плеер, то при каждом закрытии модального окна очищаем SRC (плеер находится на странице ЛК в разделе обучение)
         if (document.querySelector(".video-pleer-js")?.getAttribute("src")) {

@@ -50,15 +50,15 @@ if (!empty($downloads) && is_array($downloads)) {
 			'return'       => 'objects',
 			'exclude'      => $bought_ids,
 		));
-	?>
 
+	?>
 		<?php if (!empty($downloads_other)) : ?>
 			<h2 class="downloads-title">Новые видео</h2>
 
 			<div class="downloads-list dl-products-js">
 				<?php foreach ($downloads_other as $product) : ?>
 					<?php get_template_part('parts/downloads', 'item', array(
-						'cls'      => 'd-none',
+						'cls'      => '',
 						'image'    => $product->get_image('woocommerce_thumbnail'),
 						'icon'     => '<svg class="icon"><use href="#icon-lock"></use></svg>',
 						'title'    => $product->get_name(),

@@ -29,7 +29,7 @@ do_action('woocommerce_before_account_downloads', $has_downloads);
 			<?php if (!empty($downloadable_products)) : ?>
 				<?php foreach ($downloadable_products as $product) : ?>
 					<?php get_template_part('parts/downloads', 'item', array(
-						'cls'      => 'd-none',
+						'cls'      => '',
 						'image'    => $product->get_image('woocommerce_thumbnail'),
 						'icon'     => '<svg class="icon"><use href="#icon-lock"></use></svg>',
 						'title'    => $product->get_name(),

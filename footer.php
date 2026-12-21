@@ -359,6 +359,48 @@ $cytolife_theme_options = cytolife_theme_options();
 </div>
 <!-- /modal-play-video -->
 
+<?php
+// Проверяем, включено ли уведомление
+if (get_theme_mod('cl_ntf_enable')) :
+    // Получаем значения полей (подставьте ваши точные имена настроек из add_setting)
+    $title = get_theme_mod('cl_ntf_title');
+    $text = get_theme_mod('cl_ntf_text');
+    $btn_text = get_theme_mod('cl_ntf_btn_text');
+    $ntf_id = get_theme_mod('cl_ntf_id', '1');
+?>
+    <div id="modal-banner" class="modal modal-js" data-ntf-id=<?php echo $ntf_id; ?>>
+        <div class="modal__bg modal-bg-js">
+            <div class="modal__body">
+                <div class="modal-banner-content">
+                    <button class="modal-banner-close button-reset modal-close-js">
+                        <svg class="icon">
+                            <use href="#icon-close"></use>
+                        </svg>
+                    </button>
+
+                    <?php if ($title) : ?>
+                        <h2 class="modal-banner-title"><?php echo $title ?></h2>
+                    <?php endif; ?>
+
+                    <?php if ($text) : ?>
+                        <?php echo wp_kses_post(wpautop($text)); ?>
+                    <?php endif; ?>
+
+                    <?php if ($btn_text) : ?>
+                        <button class="modal-banner-action button button-reset modal-close-js">
+                            <?php echo $btn_text ?>
+                            <svg class="icon">
+                                <use href="#icon-arrow"></use>
+                            </svg>
+                        </button>
+                    <?php endif; ?>
+                </div>
+            </div>
+        </div>
+    </div>
+    <!-- /modal-banner -->
+<?php endif; ?>
+
 <?php wp_footer(); ?>
 </body>
 

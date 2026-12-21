@@ -659,6 +659,11 @@
   .speaker-slider-info {
     align-self: initial;
   }
+
+  .modal-banner-content {
+    max-width: calc(100% - 32px);
+    padding: 2em;
+  }
 }
 
 /* sm <= Medium (md) */
@@ -1281,6 +1286,14 @@
 
   .cooperation__img-mob img {
     max-width: 13rem;
+  }
+
+  .modal-banner-content {
+    padding: 2em 1em;
+  }
+
+  .modal-banner-title {
+    font-size: 2rem;
   }
 }
 

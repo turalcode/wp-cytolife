@@ -9,8 +9,8 @@ do_action('woocommerce_before_account_orders', $has_orders); ?>
 		<div class="account-orders-list">
 			<?php foreach ($customer_orders->orders as $customer_order) : ?>
 				<?php
-				// Не выводим заказы со статусом отличным от "on-hold, processing, completed, cancelled"
-				if ($customer_order->has_status(array(CYTOLIFE_PENDING, CYTOLIFE_REFUNDED, CYTOLIFE_FAILED, CYTOLIFE_CHECKOUT_DRAFT))) {
+				// Не выводим заказы со статусом отличным от "processing, in-progress, completed, cancelled"
+				if ($customer_order->has_status(array(CYTOLIFE_PENDING, CYTOLIFE_REFUNDED, CYTOLIFE_FAILED, CYTOLIFE_CHECKOUT_DRAFT, CYTOLIFE_ON_HOLD))) {
 					continue;
 				}
 
@@ -34,7 +34,7 @@ do_action('woocommerce_before_account_orders', $has_orders); ?>
 				$order_status = '';
 				$order_status_cls = '';
 
-				if ($customer_order->has_status(array(CYTOLIFE_ON_HOLD, CYTOLIFE_PROCESSING))) {
+				if ($customer_order->has_status(array(CYTOLIFE_PROCESSING, CYTOLIFE_IN_PROGRESS))) {
 					$order_status = 'В&nbsp;обработке';
 					$order_status_cls = CYTOLIFE_PROCESSING;
 				} else if ($customer_order->has_status(array(CYTOLIFE_COMPLETED))) {
